@@ -404,6 +404,8 @@ def cmd_gpu_audit(args: argparse.Namespace) -> int:
 def cmd_run_all(args: argparse.Namespace) -> int:
     from .sequence import run_all
 
+import utils.transport
+import utils.session
     # This command runs unattended for hours. Silence would be indistinguishable
     # from a hang, so progress logging is on unless the caller asked otherwise.
     if getattr(args, "verbose", 0) == 0:
